@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: book-catalog-postgres
+    environment:
+      POSTGRES_DB: book_catalog
+      POSTGRES_USER: book_catalog
+      POSTGRES_PASSWORD: book_catalog
+    ports:
+      - "5432:5432"
+    volumes:
+      - book_catalog_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U book_catalog -d book_catalog"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - book-catalog-network
+
+  book-catalog-service:
+    build: .
+    container_name: book-catalog-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/book_catalog
+      SPRING_DATASOURCE_USERNAME: book_catalog
+      SPRING_DATASOURCE_PASSWORD: book_catalog
+      SERVER_PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health/readiness | grep UP"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+    networks:
+      - book-catalog-network
+
+volumes:
+  book_catalog_postgres_data:
+
+networks:
+  book-catalog-network:
+    driver: bridge
