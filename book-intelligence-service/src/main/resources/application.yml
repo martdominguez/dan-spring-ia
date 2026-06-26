@@ -1,0 +1,63 @@
+server:
+  port: ${SERVER_PORT:8081}
+  servlet:
+    multipart:
+      max-file-size: ${MAX_UPLOAD_SIZE:20MB}
+      max-request-size: ${MAX_UPLOAD_SIZE:20MB}
+
+spring:
+  autoconfigure:
+    exclude: ${SPRING_AUTOCONFIGURE_EXCLUDE:org.springframework.ai.model.openai.autoconfigure.OpenAiAudioSpeechAutoConfiguration,org.springframework.ai.model.openai.autoconfigure.OpenAiAudioTranscriptionAutoConfiguration,org.springframework.ai.model.openai.autoconfigure.OpenAiChatAutoConfiguration,org.springframework.ai.model.openai.autoconfigure.OpenAiEmbeddingAutoConfiguration,org.springframework.ai.model.openai.autoconfigure.OpenAiImageAutoConfiguration,org.springframework.ai.model.openai.autoconfigure.OpenAiModerationAutoConfiguration}
+  application:
+    name: book-intelligence-service
+  ai:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://host.docker.internal:11434}
+      chat:
+        enabled: ${OLLAMA_ENABLED:true}
+        options:
+          model: ${OLLAMA_CHAT_MODEL:qwen3:4b}
+      embedding:
+        enabled: ${OLLAMA_ENABLED:true}
+        options:
+          model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        enabled: ${OPENAI_ENABLED:false}
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4.1-mini}
+      embedding:
+        enabled: ${OPENAI_ENABLED:false}
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+      image:
+        enabled: ${OPENAI_ENABLED:false}
+      audio:
+        speech:
+          enabled: ${OPENAI_ENABLED:false}
+        transcription:
+          enabled: ${OPENAI_ENABLED:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+book-intelligence:
+  ai-provider: ${AI_PROVIDER:ollama}
+  catalog:
+    base-url: ${BOOK_CATALOG_SERVICE_URL:http://book-catalog-service:8080}
+  http:
+    connect-timeout: 2s
+    read-timeout: 5s
+  upload:
+    max-probe-pages: 5
+  external:
+    open-library-base-url: https://openlibrary.org
+    google-books-base-url: https://www.googleapis.com/books/v1

@@ -1,0 +1,12 @@
+target
+.git
+.idea
+.vscode
+logs
+tmp
+uploads
+*.log
+.env
+.env.*
+Dockerfile
+docker-compose.yml

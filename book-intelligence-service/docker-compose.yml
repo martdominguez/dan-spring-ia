@@ -1,0 +1,20 @@
+services:
+  book-intelligence-service:
+    build: .
+    image: book-intelligence-service:local
+    ports:
+      - "8081:8081"
+    environment:
+      SERVER_PORT: 8081
+      BOOK_CATALOG_SERVICE_URL: ${BOOK_CATALOG_SERVICE_URL:-http://book-catalog-service:8080}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-qwen3:4b}
+      OLLAMA_EMBEDDING_MODEL: ${OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}
+      AI_PROVIDER: ${AI_PROVIDER:-ollama}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Compose this service together with book-catalog-service later by adding both
+  # projects to the same Docker network and keeping BOOK_CATALOG_SERVICE_URL as:
+  # http://book-catalog-service:8080
