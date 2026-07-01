@@ -1,0 +1,9 @@
+services:
+  frontend:
+    build:
+      context: .
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_CATALOG_API: ${NEXT_PUBLIC_CATALOG_API:-http://book-catalog-service:8080}
+      NEXT_PUBLIC_INTELLIGENCE_API: ${NEXT_PUBLIC_INTELLIGENCE_API:-http://book-intelligence-service:8081}

@@ -2,6 +2,16 @@
 
 A Spring Boot microservice for managing the catalog of a personal library. This is intentionally limited to catalog domain behavior: it does not include AI, LLM calls, semantic search, MCP, messaging, or security in this first iteration.
 
+## Platform Documentation
+
+Complete Spanish documentation for the full three-project platform is available at:
+
+- [`../docs/how-to/README.md`](../docs/how-to/README.md)
+- [`../docs/how-to/03-services/01-book-catalog-service.md`](../docs/how-to/03-services/01-book-catalog-service.md)
+- [`../docs/how-to/05-api/01-catalog-api.md`](../docs/how-to/05-api/01-catalog-api.md)
+
+Important current gap: `book-intelligence-service` currently expects an ISBN endpoint and flat catalog responses for some intelligence workflows. This catalog service exposes paginated endpoints and does not yet expose `GET /api/books/isbn/{isbn}`. See the integrated documentation for details.
+
 ## Architecture
 
 The project uses a layered structure that is easy to explain in class while still following Clean Architecture and DDD-inspired boundaries:

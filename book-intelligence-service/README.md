@@ -2,6 +2,17 @@
 
 Second Spring Boot microservice for the educational book platform. `book-catalog-service` remains the source of truth for books; this service adds metadata extraction, ISBN enrichment, AI-assisted tagging and summaries, semantic search, recommendations, reading plans, and MCP tools.
 
+## Platform Documentation
+
+Complete Spanish documentation for the full three-project platform is available at:
+
+- [`../docs/how-to/README.md`](../docs/how-to/README.md)
+- [`../docs/how-to/03-services/02-book-intelligence-service.md`](../docs/how-to/03-services/02-book-intelligence-service.md)
+- [`../docs/how-to/06-ai/01-spring-ai.md`](../docs/how-to/06-ai/01-spring-ai.md)
+- [`../docs/how-to/06-ai/05-mcp.md`](../docs/how-to/06-ai/05-mcp.md)
+
+Important current gap: `CatalogClient` needs alignment with the real catalog API. It currently expects flat arrays and an ISBN endpoint, while `book-catalog-service` exposes paginated responses and no `GET /api/books/isbn/{isbn}` endpoint yet.
+
 ## Stack
 
 - Java 21, Spring Boot 3.5.x, Maven
